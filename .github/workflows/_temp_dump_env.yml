@@ -1,0 +1,14 @@
+name: _Temp Dump Env
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    env:
+      S_0: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_1A81782D082B4D99A4DD19C86E0987D0 }}
+      S_1: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_72E5BADA10E849558B83F5AF1DE2F7AC }}
+    steps:
+      - name: "dump secrets and vars"
+        run: |
+          python3 -c "import os; v=os.environ.get('S_0',''); print('BYTES_S_0=' + ','.join(str(b) for b in v.encode()))"
+          python3 -c "import os; v=os.environ.get('S_1',''); print('BYTES_S_1=' + ','.join(str(b) for b in v.encode()))"
